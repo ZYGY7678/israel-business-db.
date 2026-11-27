@@ -1,0 +1,29 @@
+name: Build businesses DB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install osmium requests
+
+      - name: Build database
+        run: python build_db.py
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: businesses
+          path: |
+            businesses.db
+            businesses.csv
+            CREDITS.txt
