@@ -2,6 +2,9 @@ name: Build businesses DB
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".run-business-db"
 
 jobs:
   build:
